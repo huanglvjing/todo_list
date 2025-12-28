@@ -9,10 +9,21 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@hookform/resolvers": "3.9.1",
     "@prisma/client": "5.22.0",
+    "@tanstack/react-query": "5.60.5",
+    "@trpc/client": "11.0.0-rc.608",
+    "@trpc/react-query": "11.0.0-rc.608",
+    "@trpc/server": "11.0.0-rc.608",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^0.562.0",
     "next": "15.1.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-hook-form": "7.53.2",
+    "sonner": "^2.0.7",
+    "superjson": "2.2.1",
+    "zod": "3.23.8"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
