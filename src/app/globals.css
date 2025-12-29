@@ -22,14 +22,15 @@
 @layer components {
   /* 赛博朋克卡片 */
   .cyber-card {
-    @apply relative bg-cyber-darker border border-cyber-gray rounded-lg overflow-hidden;
+    @apply relative bg-cyber-darker border border-cyber-gray rounded-lg;
     @apply transition-all duration-300 ease-out;
   }
 
   .cyber-card::before {
     content: '';
-    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none;
     background: linear-gradient(135deg, rgba(255,0,64,0.1) 0%, transparent 50%);
+    z-index: 0;
   }
 
   .cyber-card:hover::before {
@@ -39,6 +40,12 @@
   .cyber-card:hover {
     @apply border-cyber-red/50;
     box-shadow: 0 0 20px rgba(255, 0, 64, 0.15), 0 0 40px rgba(255, 0, 64, 0.05);
+  }
+
+  /* 确保卡片内容在伪元素之上 */
+  .cyber-card > * {
+    position: relative;
+    z-index: 1;
   }
 
   /* 赛博朋克按钮 */
@@ -95,6 +102,7 @@
       transparent 1px,
       transparent 2px
     );
+    z-index: 0;
   }
 }
 
@@ -153,6 +161,43 @@
     transform: scale(1);
     box-shadow: 0 0 5px rgba(255, 0, 64, 0.3);
   }
+}
+
+/* 动画关键帧 */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
 }
 
 /* Toast 样式覆盖 */

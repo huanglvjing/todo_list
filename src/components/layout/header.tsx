@@ -14,7 +14,7 @@ export function Header() {
             <div className="absolute inset-0 blur-sm bg-cyber-red/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </div>
           <span className="text-xl font-bold text-gray-100 tracking-wider">
-            TODO<span className="text-cyber-red animate-text-glow">_</span>CYBER
+            TODO<span className="text-cyber-red animate-text-glow">_</span>CYBER 首页
           </span>
         </Link>
 
