@@ -4,12 +4,97 @@
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-cyber-gray;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-cyber-black text-gray-100;
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* 选中文字样式 */
+  ::selection {
+    background: rgba(255, 0, 64, 0.4);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* 赛博朋克卡片 */
+  .cyber-card {
+    @apply relative bg-cyber-darker border border-cyber-gray rounded-lg overflow-hidden;
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .cyber-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(255,0,64,0.1) 0%, transparent 50%);
+  }
+
+  .cyber-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .cyber-card:hover {
+    @apply border-cyber-red/50;
+    box-shadow: 0 0 20px rgba(255, 0, 64, 0.15), 0 0 40px rgba(255, 0, 64, 0.05);
+  }
+
+  /* 赛博朋克按钮 */
+  .cyber-button {
+    @apply relative px-4 py-2 bg-cyber-red text-white font-medium rounded;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:bg-cyber-red-glow;
+    box-shadow: 0 0 10px rgba(255, 0, 64, 0.3);
+  }
+
+  .cyber-button:hover {
+    box-shadow: 0 0 20px rgba(255, 0, 64, 0.5), 0 0 40px rgba(255, 0, 64, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .cyber-button:active {
+    transform: translateY(0);
+  }
+
+  /* 赛博朋克输入框 */
+  .cyber-input {
+    @apply w-full px-4 py-2 bg-cyber-dark border border-cyber-gray rounded;
+    @apply text-gray-100 placeholder-gray-500;
+    @apply transition-all duration-200 ease-out;
+    @apply focus:outline-none focus:border-cyber-red focus:ring-1 focus:ring-cyber-red/50;
+  }
+
+  .cyber-input:hover {
+    @apply border-cyber-gray/80;
+  }
+
+  /* 霓虹文字效果 */
+  .neon-text {
+    text-shadow: 0 0 5px #ff0040, 0 0 10px #ff0040, 0 0 20px #ff0040;
+  }
+
+  .neon-text-blue {
+    text-shadow: 0 0 5px #00d4ff, 0 0 10px #00d4ff, 0 0 20px #00d4ff;
+  }
+
+  /* 发光边框 */
+  .glow-border {
+    box-shadow: 0 0 5px rgba(255, 0, 64, 0.5), inset 0 0 5px rgba(255, 0, 64, 0.1);
+  }
+
+  /* 扫描线效果 */
+  .scanlines::after {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 2px
+    );
   }
 }
 
@@ -18,40 +103,65 @@
     @apply mx-auto px-4;
     max-width: 1200px;
   }
+
+  /* 动画延迟工具类 */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
 }
 
-/* 自定义滚动条 */
+/* 自定义滚动条 - 赛博朋克风格 */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0a0a0f;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 3px;
+  background: linear-gradient(180deg, #ff0040 0%, #cc0033 100%);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+  background: linear-gradient(180deg, #ff3366 0%, #ff0040 100%);
 }
 
 /* 复选框动画 */
 [data-state="checked"] {
-  animation: checkmark 0.2s ease-in-out;
+  animation: cyber-check 0.3s ease-out;
 }
 
-@keyframes checkmark {
+@keyframes cyber-check {
   0% {
     transform: scale(0.8);
+    box-shadow: 0 0 0 rgba(255, 0, 64, 0);
   }
   50% {
     transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 0, 64, 0.5);
   }
   100% {
     transform: scale(1);
+    box-shadow: 0 0 5px rgba(255, 0, 64, 0.3);
   }
+}
+
+/* Toast 样式覆盖 */
+[data-sonner-toaster] [data-sonner-toast] {
+  @apply bg-cyber-darker border border-cyber-red/50 text-gray-100;
+  box-shadow: 0 0 20px rgba(255, 0, 64, 0.2);
+}
+
+/* Dialog 样式覆盖 */
+[role="dialog"] {
+  @apply bg-cyber-darker border border-cyber-gray;
 }
